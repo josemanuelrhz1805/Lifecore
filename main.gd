@@ -47,7 +47,8 @@ func _ready():
 		var l = Label.new()
 		l.add_theme_color_override("font_color", Color("f2fff6"))
 		l.add_theme_font_size_override("font_size", 16)
-		l.custom_minimum_size = Vector2(125, 0)
+		l.custom_minimum_size = Vector2(122, 0)
+		l.clip_text = true
 		card.add_child(l)
 		top.add_child(card)
 		cards.append(l)
@@ -316,14 +317,15 @@ func _process(delta):
 	update_hints(delta)
 	update_life(delta)
 	update_hud()
+	update_toast()
 	queue_redraw()
 
 # posicion fija para cada planta, en espiral sobre la isla
 
 func fmt(v):
-	var units = ["", "K", "M", "B", "T", "Qa", "Qi"]
+	var units = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"]
 	var i = 0
-	while v >= 1000 and i < 6:
+	while v >= 1000 and i < 11:
 		v /= 1000.0
 		i += 1
 	return "%.1f%s" % [v, units[i]]
@@ -617,9 +619,6 @@ func _draw():
 	if fruit != null:
 		draw_circle(fruit, 26 + sin(time * 6) * 4, Color(1, 0.9, 0.3, 0.4))
 		draw_circle(fruit, 14, Color("ffd83d"))
-	if toast_t > 0:
-		draw_string_outline(ThemeDB.fallback_font, Vector2(24, s.y - 140), toast, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, 10, Color("10202a"))
-		draw_string(ThemeDB.fallback_font, Vector2(24, s.y - 140), toast, HORIZONTAL_ALIGNMENT_LEFT, -1, 34, Color("fff08a"))
 
 const MUTS = [["Sol eterno\nEnergía x1,8",0,1.8],["Raíces hondas\nAgua x2",1,2.0],["Tierra fértil\nNutrientes x2",2,2.0],["Madera viva\nBiomasa x2",3,2.0],["Alma antigua\nEsencia x3",4,3.0],["Manos de jardinero\nToque x8",5,8.0],["Semillas fuertes\nTodo cuesta -20%",6,0.8]]
 var stage = 0
@@ -992,7 +991,7 @@ func update_tips():
 	tuto_b.visible = tips_on and tip_now != "" and not choice.visible
 	if tuto_b.visible:
 		tuto_b.text = ("MODO INFINITO: sin historia. Tu meta es completar el juego al 100%: especies, mejoras, mundos, reliquias, logros y encargos." if G.infinite and tip_now == "inicio" else TIPS[tip_now][0]) + "\n(pulsa para cerrar · se desactivan en Menú)"
-		tuto_b.position = Vector2(14, 108)
+		tuto_b.position = Vector2(14, top.position.y + top.get_combined_minimum_size().y + 8)
 		tuto_b.size = Vector2(min(center.x * 2 - 28, 640), 100)
 
 func close_tip():
@@ -1299,7 +1298,7 @@ func update_order():
 	if order.is_empty():
 		return
 	var ready = lv[order.i] >= order.n
-	order_b.position = Vector2(12, 108)
+	order_b.position = Vector2(12, top.position.y + top.get_combined_minimum_size().y + 8)
 	order_b.disabled = not ready
 	order_b.text = "Encargo de %s: %s nivel %d/%d%s" % [order.who, D.ITEMS[order.i].n, min(lv[order.i], order.n), order.n, "  ¡COBRAR!" if ready else ""]
 
@@ -1482,3 +1481,23 @@ func completion():
 		toast = "¡Juego completado al 100%!"
 		toast_t = 10.0
 	return out
+
+# el aviso va por encima de la interfaz y justo sobre el cartel del objetivo
+var toast_label: Label
+
+func update_toast():
+	if toast_label == null:
+		toast_label = Label.new()
+		toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		toast_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		toast_label.add_theme_font_size_override("font_size", 22)
+		toast_label.add_theme_color_override("font_color", Color("fff08a"))
+		toast_label.add_theme_stylebox_override("normal", box("0d1b24ee", "ffe14d"))
+		panel.get_parent().add_child(toast_label)
+	var s = get_viewport_rect().size
+	toast_label.visible = toast_t > 0 and not choice.visible
+	toast_label.text = toast
+	toast_label.custom_minimum_size.x = s.x - 524
+	toast_label.size = Vector2(s.x - 524, 0)
+	toast_label.position = Vector2(12, goal_b.position.y - toast_label.size.y - 8)

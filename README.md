@@ -6,6 +6,9 @@ Juego incremental tranquilo en pixel art: eres Lía y devuelves la vida a una is
 
 10 capítulos, 3 finales, 14 especies, 10 mundos, expediciones, encargos y eventos.
 
+## Jugar
+1. Instala Godot 4.4 o superior.
+2. Importa `project.godot` y pulsa F5.
 
 Incluye 3 ranuras de guardado y modo infinito (se abre con los 3 finales).
 
