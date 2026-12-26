@@ -1,0 +1,24 @@
+config_version=5
+
+[application]
+boot_splash/image="res://portada.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=false
+boot_splash/bg_color=Color(0.16, 0.43, 0.86, 1)
+config/windows_native_icon="res://icon.ico"
+config/icon="res://icon.png"
+config/name="LIFECORE"
+run/main_scene="res://title.tscn"
+
+[display]
+window/size/mode=2
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=4
+
+[rendering]
+textures/vram_compression/import_etc2_astc=true
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"

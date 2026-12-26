@@ -1,0 +1,35 @@
+# Contenido del juego. Recursos: 0 energia, 1 agua, 2 nutrientes, 3 biomasa, 4 esencia
+const RES = ["Energía", "Agua", "Nutrientes", "Biomasa", "Esencia"]
+const TABS = ["Vegetación", "Animales", "Mejoras", "Ciencia"]
+# n nombre, t pestaña, d texto, c coste, g subida de coste, p produccion/s, req elemento necesario, max
+const ITEMS = [
+	{"n":"Hierba","t":0,"d":"+0,5 nutrientes/s","c":{0:15},"g":1.18,"p":{2:0.5}},
+	{"n":"Musgo","t":0,"d":"+0,3 agua/s","c":{0:40,1:5},"g":1.2,"p":{1:0.3}},
+	{"n":"Flores","t":0,"d":"+3 energía/s","c":{0:60,2:10},"g":1.2,"p":{0:3}},
+	{"n":"Arbustos","t":0,"d":"+0,4 biomasa/s","c":{0:150,1:20},"g":1.22,"p":{3:0.4}},
+	{"n":"Árboles","t":0,"d":"+15 energía y +1 biomasa/s","c":{0:600,1:80,2:60},"g":1.25,"p":{0:15,3:1}},
+	{"n":"Abejas","t":1,"d":"+0,05 esencia/s. Las flores producen más","c":{0:300,2:50},"g":1.6,"p":{4:0.05},"req":2},
+	{"n":"Conejos","t":1,"d":"+2 nutrientes/s","c":{0:500,2:80},"g":1.5,"p":{2:2},"req":0},
+	{"n":"Ranas","t":1,"d":"+1 agua y +0,1 esencia/s","c":{0:900,1:120},"g":1.5,"p":{1:1,4:0.1},"req":1},
+	{"n":"Semilla madre","t":2,"d":"Cada toque da +2","c":{0:25},"g":1.7,"p":{}},
+	{"n":"Manantial","t":2,"d":"+0,5 agua/s","c":{0:30},"g":1.3,"p":{1:0.5}},
+	{"n":"Generador natural","t":2,"d":"+2 energía/s (automático)","c":{0:100},"g":1.25,"p":{0:2}},
+	{"n":"Recolector","t":2,"d":"+0,5 biomasa/s (automático)","c":{0:400,2:40},"g":1.3,"p":{3:0.5}},
+	{"n":"Riego","t":2,"d":"Agua x1,5","c":{0:250},"g":3.0,"p":{},"max":8},
+	{"n":"Abono","t":2,"d":"Nutrientes x1,5","c":{0:300,1:30},"g":3.0,"p":{},"max":8},
+	{"n":"Fotosíntesis","t":2,"d":"Energía x1,5","c":{2:120},"g":3.0,"p":{},"max":10},
+	{"n":"Polinización","t":2,"d":"Plantas x1,25","c":{3:50,4:2},"g":2.5,"p":{},"max":10},
+	{"n":"Hábitat","t":2,"d":"Animales x1,5","c":{3:100,4:5},"g":2.5,"p":{},"max":8},
+	{"n":"Memoria del bosque","t":2,"d":"+2 h de progreso offline","c":{4:10},"g":2.0,"p":{},"max":5},
+	{"n":"Zorros","t":1,"d":"+25 energía y +0,3 esencia/s","c":{0:5000,3:80},"g":1.5,"p":{0:25,4:0.3},"req":6},
+	{"n":"Ciervos","t":1,"d":"+8 nutrientes y +3 biomasa/s","c":{0:15000,2:600},"g":1.5,"p":{2:8,3:3},"req":4},
+	{"n":"Tortugas","t":1,"d":"+5 agua y +0,6 esencia/s","c":{0:40000,1:1500},"g":1.5,"p":{1:5,4:0.6},"req":7},
+	{"n":"Botánica","t":3,"d":"Plantas x1,5","c":{3:40},"g":2.6,"p":{},"max":10},
+	{"n":"Zoología","t":3,"d":"Animales x1,5","c":{4:8},"g":2.6,"p":{},"max":10},
+	{"n":"Energía solar","t":3,"d":"Energía x2","c":{2:400,3:100},"g":3.5,"p":{},"max":8},
+	{"n":"Ecología","t":3,"d":"Toda la producción x1,2","c":{4:25,3:200},"g":2.8,"p":{},"max":10},
+	{"n":"Robótica natural","t":3,"d":"Toca sola la isla 1 vez/s","c":{0:3000,3:60},"g":2.4,"p":{},"max":10},
+	{"n":"Helechos","t":0,"d":"+2 agua y +2 nutrientes/s","c":{0:2000,1:200},"g":1.3,"p":{1:2,2:2}},
+	{"n":"Búhos","t":1,"d":"+1,5 esencia/s","c":{0:60000,3:800},"g":1.55,"p":{4:1.5},"req":4},
+	{"n":"Lobos","t":1,"d":"+60 energía y +8 biomasa/s","c":{0:200000,2:5000},"g":1.55,"p":{0:60,3:8},"req":6},
+]
